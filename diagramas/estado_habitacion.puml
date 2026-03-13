@@ -1,0 +1,22 @@
+@startuml Estado_Habitacion
+title Diagrama de Estado - Ciclo de Vida de una Habitación (Taller Hotel)
+
+state Disponible
+state Reservada
+state Ocupada
+state EnLimpieza
+state EnMantenimiento
+
+[*] --> Disponible : Inicialización del sistema
+
+Disponible --> Reservada : Cliente realiza reserva
+Reservada --> Disponible : Cliente cancela reserva
+Reservada --> Ocupada : Cliente realiza Check-in
+Disponible --> Ocupada : Cliente realiza Check-in (walk-in sin reserva)
+
+Ocupada --> EnLimpieza : Cliente realiza Check-out
+EnLimpieza --> Disponible : Personal termina limpieza/mantenimiento
+EnLimpieza --> EnMantenimiento : Se detecta daño u avería
+EnMantenimiento --> EnLimpieza : Reparación completada
+
+@enduml

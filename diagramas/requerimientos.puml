@@ -1,0 +1,39 @@
+@startuml Requerimientos_Hotel
+title Diagrama de Requerimientos - Taller Hotel
+
+skinparam class {
+    BackgroundColor<<Requirement>> LightCyan
+    BorderColor<<Requirement>> Blue
+    RoundCorner 10
+}
+
+class "Sistema Hotelero Principal" as R_Main <<Requirement>> {
+  id = "REQ-00"
+  text = "El sistema debe gestionar las operaciones del hotel."
+}
+
+class "Gestión de Habitaciones" as R1 <<Requirement>> {
+  id = "REQ-01"
+  text = "El sistema debe administrar el estado de las habitaciones (disponible, ocupada, mantenimiento)."
+}
+
+class "Gestión de Reservas" as R2 <<Requirement>> {
+  id = "REQ-02"
+  text = "El sistema debe permitir a clientes y recepcionistas crear, modificar y cancelar reservas."
+}
+
+class "Check-in y Check-out" as R3 <<Requirement>> {
+  id = "REQ-03"
+  text = "El sistema debe registrar la entrada y salida física de los huéspedes."
+}
+
+class "Facturación y Pagos" as R4 <<Requirement>> {
+  id = "REQ-04"
+  text = "El sistema debe generar una factura consolidada y procesar pagos en el check-out."
+}
+
+R_Main *-- R1
+R_Main *-- R2
+R_Main *-- R3
+R_Main *-- R4
+@enduml

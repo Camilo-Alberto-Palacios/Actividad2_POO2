@@ -1,0 +1,102 @@
+@startuml Sistema_Aerolinea
+skinparam classAttributeIconSize 0
+skinparam backgroundColor white
+skinparam roundcorner 5
+
+title Diagrama de Clases - Sistema de Aerolínea
+class Aerolinea {
+  - idAerolinea: int
+  - nombre: String
+  - pais: String
+  + gestionarVuelo(vuelo: Vuelo): void
+  + registrarAvion(avion: Avion): void
+}
+
+class Avion {
+  - idAvion: int
+  - modelo: String
+  - capacidad: int
+  + verificarMantenimiento(): boolean
+}
+
+class Vuelo {
+  - idVuelo: int
+  - fecha: Date
+  - horaSalida: Time
+  - horaLlegada: Time
+  + verificarDisponibilidad(): boolean
+  + asignarPiloto(piloto: Piloto): void
+}
+
+class Pasajero {
+  - idPasajero: int
+  - nombre: String
+  - documento: String
+  - telefono: String
+  + consultarReservas(): List
+}
+
+class Reserva {
+  - idReserva: int
+  - fechaReserva: Date
+  - estado: String
+  + confirmarPago(): void
+  + cancelarReserva(): void
+}
+
+class Boleto {
+  - numeroBoleto: String
+  - asiento: String
+  - precio: double
+  + generarTicket(): String
+}
+
+class Aeropuerto {
+  - idAeropuerto: String
+  - nombre: String
+  - ciudad: String
+  - pais: String
+  + obtenerClima(): String
+}
+
+abstract class Empleado {
+  - idEmpleado: int
+  - nombre: String
+  - cargo: String
+  + registrarAsistencia(): void
+}
+
+class Piloto {
+  - licencia: String
+  - horasVuelo: int
+  + registrarVuelo(horas: int): void
+}
+
+' --- RELACIONES ---
+
+' Una aerolínea posee aviones (Agregación: el avión existe sin la aerolínea)
+Aerolinea "1" o-- "1..*" Avion : posee
+
+' La aerolínea programa los vuelos
+Aerolinea "1" -- "1..*" Vuelo : programa
+
+' Un vuelo usa un avión específico
+Vuelo "1..*" -- "1" Avion : utiliza
+
+' Un vuelo tiene un origen y un destino
+Vuelo "0..*" -- "1" Aeropuerto : origen
+Vuelo "0..*" -- "1" Aeropuerto : destino
+
+' El pasajero realiza reservas
+Pasajero "1" -- "0..*" Reserva : realiza
+
+' La reserva contiene los boletos (Composición: si se borra la reserva, muere el boleto)
+Reserva "1" *-- "1..*" Boleto : contiene
+
+' El piloto es un tipo de empleado (Herencia)
+Piloto --|> Empleado
+
+' Un vuelo requiere pilotos
+Vuelo "0..*" -- "1..2" Piloto : asignado
+
+@enduml

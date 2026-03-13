@@ -1,0 +1,65 @@
+@startuml Clases_Hotel
+title Diagrama de Clases - Extensibilidad (Taller Hotel)
+
+skinparam classAttributeIconSize 0
+
+abstract class Habitacion {
+  - numero: int
+  - precioBase: double
+  - estado: String
+  + calcularPrecio(): double
+  + cambiarEstado(nuevoEstado: String): void
+}
+
+class HabitacionSimple {
+  - camaExtra: boolean
+  + calcularPrecio(): double
+}
+
+class HabitacionDoble {
+  - camasDobles: int
+  + calcularPrecio(): double
+}
+
+class Suite {
+  - tieneJacuzzi: boolean
+  - tieneVistaMar: boolean
+  + calcularPrecio(): double
+}
+
+Habitacion <|-- HabitacionSimple
+Habitacion <|-- HabitacionDoble
+Habitacion <|-- Suite
+
+class Cliente {
+  - identificacion: String
+  - nombre: String
+  - telefono: String
+  + Cliente(id: String, nom: String)
+  + solicitarDescuento(precioVenta: double): double
+}
+
+class ClienteRegular {
+  + solicitarDescuento(precioVenta: double): double
+}
+
+class ClienteHabitual {
+  - nivelFidelidad: int
+  + solicitarDescuento(precioVenta: double): double
+}
+
+Cliente <|-- ClienteRegular
+Cliente <|-- ClienteHabitual
+
+class Reserva {
+  - idReserva: String
+  - fechaInicio: Date
+  - fechaFin: Date
+  + calcularCostoTotal(): double
+  + confirmarReserva(): void
+}
+
+Cliente "1" -- "0..*" Reserva : realiza
+Reserva "0..*" -- "1..*" Habitacion : incluye
+
+@enduml

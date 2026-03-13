@@ -1,0 +1,37 @@
+@startuml Componentes_Hotel
+title Diagrama de Componentes - Arquitectura MVC (Taller Hotel)
+
+package "Capa de Presentación (Vista)" {
+  [Interfaz de Usuario (Web/Desktop)] as UI
+}
+
+package "Capa de Lógica de Negocio (Controlador)" {
+  [Controlador de Reservas] as C_Reserva
+  [Controlador de Habitaciones] as C_Habitacion
+  [Controlador de Facturación] as C_Factura
+}
+
+package "Capa de Acceso a Datos (Modelo)" {
+  [DAO Reservas] as DAO_Reserva
+  [DAO Habitaciones] as DAO_Habitacion
+  [DAO Clientes] as DAO_Cliente
+}
+
+database "Sistema de Base de Datos" as BD {
+  [Base de Datos Relacional] as SQL
+}
+
+UI ..> C_Reserva : Usa
+UI ..> C_Habitacion : Usa
+UI ..> C_Factura : Usa
+
+C_Reserva ..> DAO_Reserva : Invoca
+C_Habitacion ..> DAO_Habitacion : Invoca
+C_Factura ..> DAO_Reserva : Invoca
+C_Factura ..> DAO_Cliente : Invoca
+
+DAO_Reserva ..> SQL : SQL Queries
+DAO_Habitacion ..> SQL : SQL Queries
+DAO_Cliente ..> SQL : SQL Queries
+
+@enduml

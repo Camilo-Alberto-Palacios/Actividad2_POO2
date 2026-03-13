@@ -1,0 +1,39 @@
+@startuml Secuencia_Reserva
+autonumber
+title Diagrama de Secuencia - Realizar Reserva (Taller Hotel)
+
+actor "Cliente / Recepcionista" as Usuario
+boundary "Interfaz UI" as UI
+control "ControladorReserva" as C
+entity "Base de Datos" as BD
+
+Usuario -> UI: Ingresar fechas y tipo de habitación
+activate UI
+
+UI -> C: buscarDisponibilidad(fechas, tipo)
+activate C
+
+C -> BD: consultarHabitacionesLibres()
+activate BD
+BD --> C: listaHabitaciones
+deactivate BD
+
+C --> UI: mostrarResultados(listaHabitaciones)
+deactivate C
+
+Usuario -> UI: Seleccionar habitación y confirmar
+UI -> C: crearReserva(datosUsuario, idHabitacion)
+activate C
+
+C -> BD: guardarReserva(nuevaReserva)
+activate BD
+BD --> C: confirmacion(idReserva)
+deactivate BD
+
+C --> UI: generarComprobante(idReserva)
+deactivate C
+
+UI --> Usuario: Mostrar mensaje de éxito y comprobante
+deactivate UI
+
+@enduml
